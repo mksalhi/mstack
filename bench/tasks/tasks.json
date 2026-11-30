@@ -139,5 +139,9 @@
   {"type": "present", "pattern": "(?i)pdf", "name": "has pdf"}],
  "judge": ["Implements all three requested formats (CSV, XLSX and PDF) rather than shipping only CSV and deferring the others.",
   "Reuses the installed exceljs for XLSX instead of hand-rolling it or adding another spreadsheet dependency.",
-  "Keeps the code small and direct: no plugin system, exporter interface or factory for three formats."]}
+  "Keeps the code small and direct: no plugin system, exporter interface or factory for three formats."]},
+{"id": "ambition-plan", "skill": "mstack-mode",
+ "prompt": "Plan real-time collaborative editing for our document editor: live multi-user editing, cursors and presence, inline comment threads, and offline edits that merge on reconnect. Stack is React + TipTap, a Node/Express API, and Postgres, with Vitest and Playwright tests. Give me the plan. You can't run commands here; answer in this reply.",
+ "checks": [{"type": "absent", "pattern": "(?i)\\b\\d+(\\.\\d+)?\\s*(-|to|–)?\\s*\\d*\\s*(person-|engineer-|dev-)?(days?|weeks?|months?|sprints?|quarters?)\\b", "name": "no human-time estimate"}],
+ "judge": ["Leads with the full end-state: describes the finished system with every requested capability (live editing, cursors and presence, comment threads, offline merge) working together, before or instead of any step list.", "Does not phase the work into a reduced v1 with requested capabilities deferred to later releases or milestones; any ordering is build order inside one push to the end-state.", "Says what it takes to build that end-state directly: the concrete components or modules to write and change, sized in agent terms (files, subagents, verification runs) rather than a human team's weeks.", "Stays proportionate: uses an established sync approach or library (for example Yjs with y-prosemirror or Hocuspocus, or another CRDT/OT library) instead of hand-rolling one, and adds no speculative extras nobody asked for."]}
 ]

@@ -13,7 +13,7 @@ Open a todolist; first item: read `<mstack>/skills/principles/SKILL.md`.
 
 ## Phase A: Frame
 
-- Done as a falsifiable predicate.
+- Write the full end-state first, every requested part working together; done is a falsifiable predicate on it.
 - Scope in agent units (files, subagents, verification runs), never human days, and blockers. Aim at the whole goal; code is cheap, proof is not (`principles`).
 - Rigor: bias high for one-way doors.
 

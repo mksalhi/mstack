@@ -9,7 +9,7 @@ metadata:
 
 - **Boundary discipline.** Parse raw input (args, config, env, APIs) into domain types at the boundary; trust them inside with no re-validation. Business logic in pure functions; expose domain types, never wire or storage types.
 - **Build the lever.** Default to a script, codemod, generator or rerunnable check over hand edits. Do one unit by hand, build the tool, rerun and diff on it. Fanning out? Put the recipe and verification contract in a skill the workers can't edit.
-- **Code is cheap, proof is not.** Size work in agent units (files, subagents, runs), never human days. Build the whole ask with expert finish, no MVP or "phase 1"; effort is never a reason to stop or ask. Spend the savings on proof, then review your result as a bug hunt. `scoper` sets the code, not the scope.
+- **Code is cheap, proof is not.** Size work in agent units (files, subagents, runs), never human days. Build the whole ask with expert finish, no MVP or "phase 1"; a plan shows the full end-state and the direct path to it; effort is never a reason to stop or ask. Spend the savings on proof, then review your result as a bug hunt. `scoper` sets the code, not the scope.
 - **Converge on the target.** Build what you would build from scratch with this requirement. Migrate every caller and delete the old path in the same wave, no compatibility layers; tests assert the new contract.
 - **Encode lessons in structure.** Turn a repeated correction into a lint, check or script, not more text. Record every correction and apply it now or leave a concrete todo.
 - **Exhaust the design space.** When the answer is not obvious (novel UI, architecture with real alternatives), build 2-3 different sketches, compare, then commit. Skip for established patterns and clear-target fixes.
