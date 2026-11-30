@@ -5,7 +5,7 @@
 1. One or two files with an obvious approach: skip the plan, say so, stop.
 2. Settle open questions by prototype (`playbooks/prototype.md`) before writing. Keep each branch, SHA, and screenshots for Appendix A. Ask the operator only a product or preference call no run can settle, with options (Never block on the human).
 3. Explore in subagents per the Subagents section (Guard the context window). Each returns file pointers, conventions, test commands, and entry points, no inlined dumps.
-4. Copy the skeleton below into the plan file (default the mstack store's `docs/`) and fill every placeholder. Keep every heading and sub-block in order. One section per PR, one PR per change with its own evidence (Prove it works). Name the execution playbook in **How to read this**: `playbooks/autopilot-full.md` or `playbooks/autopilot-stack.md` per the rule at the end of `playbooks/autopilot-stack.md`, or `playbooks/orchestrate.md` for a standing program.
+4. Copy the skeleton below into the plan file (default the mstack store's `docs/`) and fill every placeholder. Keep every heading and sub-block in order. One section per PR, one PR per change with its own evidence (Prove it works). PRs are build order toward the end-state, all inside this program; no PR is a reduced v1 that defers a requested part. Name the execution playbook in **How to read this**: `playbooks/autopilot-full.md` or `playbooks/autopilot-stack.md` per the rule at the end of `playbooks/autopilot-stack.md`, or `playbooks/orchestrate.md` for a standing program.
 5. Write under `writing` in full, ending with its unslop pass. Body is Diátaxis how-to; appendices hold explanation and reference. Each heading states the task or finding. No long dashes, no mid-sentence colons.
 6. Run `node <mstack>/skills/mstack-mode/scripts/check-plan.mjs <plan.md>` and fix every line it prints (Encode lessons in structure).
 7. Post the plan path and the script output, then stop. Execution starts on the operator's explicit go, under the named execution playbook.
@@ -20,7 +20,7 @@
 ````markdown
 # <Program> plan
 
-<Under ten lines. What changes, for whom, the rule enforced, the PR ids in order.>
+<Under ten lines. The full end-state first: what the finished system does for whom, every requested part working together. Then the rule enforced and the PR ids in order.>
 
 ## How to read this
 
