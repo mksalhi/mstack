@@ -8,7 +8,7 @@
 //   node shifts.cjs run shifts.config.cjs before   -> out/layout-shift/before/
 //   node shifts.cjs run shifts.config.cjs after    -> out/layout-shift/after/
 //   node shifts.cjs compare before after           -> out/layout-shift/compare/*.mp4
-//   node shifts.cjs login shifts.config.cjs        -> saves config.storageState
+//   node shifts.cjs login shifts.config.cjs        -> saves config.storageState (required for login)
 //
 // `login` opens a browser at baseURL for the user to sign in themselves, then
 // saves the session to the storageState file. The password stays in the
@@ -57,8 +57,6 @@ const slug = (s) => s.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLower
 
 // Runs in the page before any of its scripts.
 function observeShifts(outline) {
-  window.__shifts = [];
-  window.__phase = "load";
   const selector = (el) => {
     let s = el.tagName.toLowerCase();
     if (el.id) s += "#" + el.id;
@@ -94,9 +92,9 @@ function observeShifts(outline) {
   };
   new PerformanceObserver((list) => {
     for (const e of list.getEntries()) {
-      window.__shifts.push({
+      // Reported out to Node so a full-page navigation mid-flow doesn't wipe them.
+      window.__reportShift({
         t: Math.round(e.startTime),
-        phase: window.__phase,
         value: Number(e.value.toFixed(4)),
         afterInput: e.hadRecentInput,
         sources: (e.sources || []).map((src) => {
@@ -126,7 +124,7 @@ function cls(shifts) {
   return Number(best.toFixed(4));
 }
 
-async function measure(browser, config, { name, route, steps }, [widthName, [width, height]], dir) {
+async function measure(browser, config, { name, route, steps, index }, [widthName, [width, height]], dir) {
   const mobile = widthName === "mobile";
   const ctx = await browser.newContext({
     viewport: { width, height },
@@ -136,6 +134,9 @@ async function measure(browser, config, { name, route, steps }, [widthName, [wid
     recordVideo: { dir: path.join(dir, ".tmp"), size: { width, height } },
   });
   const page = await ctx.newPage();
+  const shifts = [];
+  let phase = "load";
+  await page.exposeFunction("__reportShift", (s) => shifts.push({ ...s, phase }));
   await page.addInitScript(observeShifts, process.env.NO_OUTLINES !== "1");
 
   const cdp = await ctx.newCDPSession(page);
@@ -152,7 +153,7 @@ async function measure(browser, config, { name, route, steps }, [widthName, [wid
     await page.waitForLoadState("networkidle", { timeout: 30000 }).catch(() => {});
     await page.waitForTimeout(settle);
     if (steps) {
-      await page.evaluate(() => (window.__phase = "flow"));
+      phase = "flow";
       await steps(page);
       await page.waitForLoadState("networkidle", { timeout: 30000 }).catch(() => {});
       await page.waitForTimeout(settle);
@@ -160,10 +161,9 @@ async function measure(browser, config, { name, route, steps }, [widthName, [wid
   } catch (e) {
     error = e.message.split("\n")[0];
   }
-  const shifts = await page.evaluate(() => window.__shifts || []).catch(() => []);
   const video = page.video();
   await ctx.close();
-  const file = `${slug(name)}-${widthName}.webm`;
+  const file = `${String(index).padStart(2, "0")}-${slug(name)}-${widthName}.webm`;
   if (video) await video.saveAs(path.join(dir, file));
   return { name, route, width: widthName, video: file, error, cls: cls(shifts.filter((s) => s.phase === "load")), shifts };
 }
@@ -205,7 +205,7 @@ async function run(configPath, label) {
   const targets = [
     ...(config.routes || []).map((route) => ({ name: route, route })),
     ...Object.entries(config.flows || {}).map(([name, f]) => ({ name, route: f.route, steps: f.steps })),
-  ];
+  ].map((t, index) => ({ ...t, index }));
   const widths = Object.entries(config.widths || DEFAULT_WIDTHS);
   const browser = await chromium.launch({
     channel: process.env.CHROME_PATH ? undefined : "chrome",
@@ -231,7 +231,8 @@ async function login(configPath) {
   if (!configPath) throw new Error("usage: node shifts.cjs login <config>");
   const config = require(path.resolve(configPath));
   if (!config.baseURL) throw new Error("config.baseURL is required");
-  const file = path.resolve(config.storageState || "auth.json");
+  if (!config.storageState) throw new Error("set config.storageState to the file the session should be saved to");
+  const file = path.resolve(config.storageState);
   const { chromium } = require("playwright-core");
   const browser = await chromium.launch({
     channel: process.env.CHROME_PATH ? undefined : "chrome",
