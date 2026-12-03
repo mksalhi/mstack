@@ -15,6 +15,7 @@ Open a todolist; first item: read `<mstack>/skills/principles/SKILL.md`.
 
 - Write the full end-state first, every requested part working together; done is a falsifiable predicate on it.
 - Scope in agent units (files, subagents, verification runs), never human days, and blockers. Aim at the whole goal; code is cheap, proof is not (`principles`).
+- Distrust your first estimate: divide it by 30 and ask what would have to be true to hit that. Each blocker is a real constraint (keep), a step that only exists because building was slow (drop), or a missing check (build it in Phase B).
 - Rigor: bias high for one-way doors.
 
 Reversible work proceeds (Never block on the human, `principles`).
@@ -40,6 +41,6 @@ Log with `decision-log`.
 
 ## Phase E: Verify and hand back
 
-Verify against the Phase A predicate. Turn repeats into a check, lint rule, or script (Encode lessons in structure, `principles`).
+Verify against the Phase A predicate. Turn repeats into a check, lint rule, or script (Encode lessons in structure, `principles`). Log each unit that stayed NOT VERIFIED in the repo's `IMPOSSIBLE.md` (prompt, context, failed check) so it reruns on the next model.
 
 Reply: the playbook, rigor level and why, the trail’s path, what is verified against the predicate, and what is still open.
