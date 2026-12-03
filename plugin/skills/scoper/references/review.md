@@ -3,7 +3,7 @@ or
 `<file>:L<line>: <tag> <what>. <replacement>.`
 
 Tags
-- delete: dead code, unused flexibility, speculative feature. Replacement: nothing.
+- delete: dead code, unused flexibility, speculative feature (never a requested one). Replacement: nothing.
 - stdlib: hand-rolled thing stdlib ships. Name the function.
 - native: code the platform does. Name the feature.
 - yagni: single-impl abstraction/config/layer.

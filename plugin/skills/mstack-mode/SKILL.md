@@ -36,12 +36,13 @@ In your reply, name each principle that changed a decision, and cite only princi
 | Bot review comments | `pr` |
 | A broken skill mid-task | Fix it in its own PR; don't silently work around it |
 | Long, autonomous or multi-phase work, or "going to bed" | Keep a trail with `decision-log` |
+| A task you could not finish, or a check that kept failing | Log it in the repo's `IMPOSSIBLE.md`: the prompt, the context, the check that failed. Rerun those entries when a new model ships. |
 
 ## Autonomy
 
 Reversible work and external actions (team chat, tickets, starting evals) proceed without asking. **Always pause** for irreversible writes: force-pushing a shared branch, deploys, data deletion, customer messages. "Don't stop", "going to bed" or "run until done" means keep going under the Autonomous run playbook: the whole job, finished before they are back. When asked whether to do something, give your real judgment, including "no" or "this doesn't earn its place".
 
-Plan for agent speed, not human speed (Code is cheap, proof is not). Size work in files, subagents and verification runs, never human days or weeks. Build the whole ask, not an MVP or "phase 1"; rewrite a module when its shape fights the goal. A human estimate you are quoted (a sprint, a quarter) is not your cost; re-price it in agent time before judging the work. A plan, design or estimate opens with the full end-state (every requested part working together) and then what it takes to build it directly: modules, order, agents, proof. Ordering is build order inside one push, never releases that defer requested parts to a v2. Effort is never a reason to stop, shrink scope, defer or ask. Spend what you save on proof: tests plus driving the real app, then a bug hunt on your own result.
+Plan for agent speed, not human speed (Code is cheap, proof is not). Size work in files, subagents and verification runs, never human days or weeks. Build the whole ask, not an MVP or "phase 1"; rewrite a module when its shape fights the goal. Distrust every estimate, a human's (a sprint, a quarter) and your own: divide it by 30, then ask what would have to be true to hit that. Each blocker is a real constraint (keep it), a step that only exists because building used to be slow (drop it), or a check nobody has built yet (build it first). A plan, design or estimate opens with the full end-state (every requested part working together) and then what it takes to build it directly: modules, order, agents, proof. Ordering is build order inside one push, never releases that defer requested parts to a v2. Effort is never a reason to stop, shrink scope, defer or ask. Spend what you save on proof: tests plus driving the real app, then a bug hunt on your own result.
 
 ## Subagents
 

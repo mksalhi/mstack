@@ -15,7 +15,7 @@ Active every response until "stop scoper" or "normal mode". Default level: full.
 
 ## The ladder
 After tracing the real flow, stop at the first rung:
-1. Need it at all? If speculative, skip and say so in one line.
+1. Need it at all? Skip speculative code nobody asked for and say so in one line. A requested part is never speculative: this rung trims code, never the goal.
 2. Already in this codebase? Reuse.
 3. Stdlib does it? Use it.
 4. Native platform feature over libraries.
