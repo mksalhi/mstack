@@ -19,6 +19,7 @@ For a branch, PR, commit range or uncommitted changes, diff against the merge ba
    6. [polish](../polish/index.md)
    7. [animate](../animate/index.md), use its Never-ship table
    8. [mobile-web](../mobile-web.md), only for phone or touch surfaces
+   9. [shift](../shift/index.md), only for loading, async or changing content; use its CATALOG, mark findings inferred unless measured
 
    If a domain file can’t be read, mark Not reviewed; never rebuild its rules. An issue spanning two areas goes to the owner, reported once.
 
@@ -38,6 +39,7 @@ For a branch, PR, commit range or uncommitted changes, diff against the merge ba
 - Keyboard-reachable control with no visible focus indicator.
 - Pointer-reachable control not reachable by keyboard.
 - Motion ignoring prefers-reduced-motion.
+- An interactive control that moves while tappable with nothing the user did to cause it.
 - Content clipped or unreachable at 320px width or 200% zoom.
 - Text contrast pair fails its ratio.
 - Meaning by color alone.

@@ -42,7 +42,7 @@ You can also call a skill directly. For example, `/mstack:how` gives a subsystem
 
 **Models.** Every configured role defaults to `claude-opus-5-5`. Steps that need a different model family (cross-judge, trail review, verifiers) use fable or sonnet. Re-run `/mstack:setup-mstack` and pick `mixed` for an opus/fable/sonnet table, or change single roles by hand in `~/.claude/rules/mstack-models.md`.
 
-**Skills.** One folder per skill under `plugin/skills/`, flat. Two skills hold several areas behind a table: `ui` (`/mstack:ui <area>`: review, accessibility, layout, copy, typography, colors, polish, animate, animate-expo, mobile-web, break, sonner, prototype) and `principles` (13 rules stated inline, detail files under `references/`).
+**Skills.** One folder per skill under `plugin/skills/`, flat. Two skills hold several areas behind a table: `ui` (`/mstack:ui <area>`: review, accessibility, layout, copy, typography, colors, polish, animate, animate-expo, mobile-web, shift, break, sonner, prototype) and `principles` (13 rules stated inline, detail files under `references/`).
 
 | Group | Skills |
 |---|---|

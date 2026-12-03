@@ -77,6 +77,7 @@
 {"q": "the toast shows up behind the modal and looks unstyled", "accept": ["ui"]}
 {"q": "break this table with worst-case data: long names, empty states, RTL, emoji", "accept": ["ui"]}
 {"q": "the bottom sheet animation in our Expo app drops frames on Android", "accept": ["ui"]}
+{"q": "the page jumps around while it loads and I keep tapping the wrong button", "accept": ["ui"]}
 {"q": "make a verify skill for this repo so agents can drive the app like a user", "accept": ["verifier"]}
 {"q": "our verify-desktop skill is stale since the redesign, bring it back in line with the app", "accept": ["verifier"]}
 {"q": "why does the scheduler retry exactly 7 times? dig through git history and PRs", "accept": ["why"]}
