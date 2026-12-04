@@ -46,7 +46,7 @@ You can also call a skill directly. For example, `/mstack:how` gives a subsystem
 
 | Group | Skills |
 |---|---|
-| Understand | `how` (walkthroughs, teaching, research), `why` |
+| Understand | `how` (walkthroughs, teaching, Socratic tutoring, research), `why` |
 | Plan | `architect`, `blast-radius`, `figure-it-out` |
 | Parallel | `arena` (best-of and swarm), `interrogate`, `council` (review rounds until agreement) |
 | Verify | `debug`, `test-audit`, `playwright`, `verifier`, `formal-verification` |
