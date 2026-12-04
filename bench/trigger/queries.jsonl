@@ -30,6 +30,7 @@
 {"q": "how does the websocket reconnection logic work in this repo? walk me through it", "accept": ["how"]}
 {"q": "I need to add a field to the order pipeline. where should this live and how does the pipeline fit together?", "accept": ["how"]}
 {"q": "teach me how the query planner in this codebase picks indexes", "accept": ["how"]}
+{"q": "quiz me on SQL window functions until I actually master them, one question at a time", "accept": ["how"]}
 {"q": "research from primary sources how HTTP/3 connection migration works and write it up in a markdown file", "accept": ["how"]}
 {"q": "before you start, tell me in your own words what you think I'm trying to achieve here", "accept": ["in-your-own-words"]}
 {"q": "what do you think I actually want from this ticket?", "accept": ["in-your-own-words"]}
